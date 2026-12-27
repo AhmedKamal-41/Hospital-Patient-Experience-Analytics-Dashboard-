@@ -1,0 +1,56 @@
+version: 2
+models:
+  - name: hospitals
+    description: Hospital dimension with text identifiers, nullable flags and numeric CMS ratings.
+    data_tests:
+      - primary_key:
+          arguments:
+            fields: [facility_id]
+    columns:
+      - name: overall_rating
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [0, 1, 2, 3, 4, 5]
+                quote: false
+  - name: patient_experience
+    description: One row per hospital and HCAHPS measure root, including suppressed answers.
+    data_tests:
+      - primary_key:
+          arguments:
+            fields: [facility_id, hcahps_measure_id]
+    columns:
+      - name: facility_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('hospitals')
+                field: facility_id
+      - name: hcahps_measure_id
+        description: The answer suffix is removed before the table is pivoted.
+      - name: data_quality_flag
+        description: Availability of a linear score, with CMS footnotes retained as context.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [ok, not_applicable, footnoted, missing]
+  - name: unplanned_visits
+    description: One hospital and visit measure per row. Units depend on measure_id.
+    data_tests:
+      - primary_key:
+          arguments:
+            fields: [facility_id, measure_id]
+    columns:
+      - name: facility_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('hospitals')
+                field: facility_id
+      - name: data_quality_flag
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [ok, not_applicable, footnoted, missing]

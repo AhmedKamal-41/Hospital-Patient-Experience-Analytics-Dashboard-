@@ -48,3 +48,14 @@ Thumbs.db
 
 # --- Looker Studio exports ---
 dashboards/exports/
+
+# Warehouse runs and dbt outputs
+.warehouse/
+*.duckdb
+*.duckdb.wal
+dbt/target/
+dbt/logs/
+dbt/dbt_packages/
+dbt/.user.yml
+.airflow/
+.airflow-venv/

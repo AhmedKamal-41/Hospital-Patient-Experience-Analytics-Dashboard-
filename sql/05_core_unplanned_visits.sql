@@ -18,14 +18,14 @@ SELECT
     facility_id,
     measure_id,
     NULLIF(measure_name, ''),
-    CASE WHEN score ~ '^[0-9]+(\.[0-9]+)?$' THEN score::numeric END,
+    CASE WHEN score ~ '^-?[0-9]+(\.[0-9]+)?$' THEN score::numeric END,
     CASE WHEN denominator ~ '^[0-9]+$' THEN denominator::integer END,
-    CASE WHEN lower_estimate ~ '^[0-9]+(\.[0-9]+)?$' THEN lower_estimate::numeric END,
-    CASE WHEN higher_estimate ~ '^[0-9]+(\.[0-9]+)?$' THEN higher_estimate::numeric END,
+    CASE WHEN lower_estimate ~ '^-?[0-9]+(\.[0-9]+)?$' THEN lower_estimate::numeric END,
+    CASE WHEN higher_estimate ~ '^-?[0-9]+(\.[0-9]+)?$' THEN higher_estimate::numeric END,
     NULLIF(compared_to_national, ''),
     NULLIF(footnote, ''),
     CASE
-        WHEN score ~ '^[0-9]+(\.[0-9]+)?$'      THEN 'ok'
+        WHEN score ~ '^-?[0-9]+(\.[0-9]+)?$'      THEN 'ok'
         WHEN score IN ('Not Applicable')         THEN 'not_applicable'
         WHEN NULLIF(footnote, '') IS NOT NULL    THEN 'footnoted'
         ELSE 'missing'

@@ -1,21 +1,25 @@
 # Hospital Patient Experience Analytics Dashboard
 
-End-to-end analytics pipeline that pulls hospital-level patient experience and outcomes data from the CMS Provider Data Catalog (Care Compare), lands it in PostgreSQL through a `raw → core → marts` pattern, and surfaces patient satisfaction (HCAHPS), 30-day readmission, and overall hospital ratings in a Looker Studio dashboard. Built as a healthcare-domain companion to my NYC 311 operations dashboard, reusing the same Python + PostgreSQL + Looker Studio stack.
+This project turns public CMS hospital records into patient experience scores, state comparisons and hospital rankings. The original PostgreSQL pipeline supports Looker Studio. The warehouse pipeline adds a weekly Apache Airflow workflow, six dbt models and a choice of DuckDB or Snowflake.
 
-## Stack
+**Measured locally on the October 2026 release** — 584,662 input rows across three CMS datasets, 31 passing dbt checks and 4,787 hospital index rows matching PostgreSQL. A complete Airflow test run took 24.55 seconds including download. Snowflake SQL compiled offline. Cloud execution remains unverified.
+
+[Run the warehouse pipeline](docs/warehouse.md) · [Model definitions](dbt/README.md) · [Benchmark evidence](docs/warehouse-benchmark.json)
+
+## Original PostgreSQL stack
 - **Ingestion:** Python 3.11, `requests`, `pandas`
 - **Warehouse:** PostgreSQL (`raw` / `core` / `marts` schemas)
 - **Visualization:** Looker Studio
 - **Source:** CMS Provider Data Catalog DKAN API (`data.cms.gov/provider-data/api/1`)
 
-## Datasets (v1)
+## Datasets (original v1 snapshot)
 | 4x4 ID       | Dataset                          | Rows    | Role            |
 |--------------|----------------------------------|---------|-----------------|
 | `xubh-q36u`  | Hospital General Information     | 5,426   | Dimension       |
 | `dgck-syfz`  | Patient Survey (HCAHPS)          | 325,652 | Fact (survey)   |
 | `632h-zaca`  | Unplanned Hospital Visits        | 67,046  | Fact (readmits) |
 
-## Quickstart
+## PostgreSQL quickstart
 ```bash
 cp .env.example .env            # fill in secrets
 python -m venv .venv && source .venv/bin/activate

@@ -1,0 +1,13 @@
+name: hospital_analytics
+version: "1.0.0"
+config-version: 2
+profile: hospital_analytics
+require-dbt-version: ">=1.10.6"
+
+models:
+  hospital_analytics:
+    +materialized: table
+    core:
+      +schema: core
+    marts:
+      +schema: marts
