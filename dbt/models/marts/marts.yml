@@ -1,0 +1,40 @@
+version: 2
+models:
+  - name: patient_experience_index
+    description: One hospital per row when any of the eight tracked survey measures appears.
+    data_tests:
+      - primary_key:
+          arguments:
+            fields: [facility_id]
+    columns:
+      - name: composite_score
+        description: Unweighted mean of available linear scores when at least six are present.
+      - name: n_dimensions_used
+        description: Number of non-null scores in the fixed eight-measure definition.
+        data_tests: [not_null]
+  - name: state_rankings
+    description: Counts and continuous percentiles by state for scored hospitals only.
+    data_tests:
+      - primary_key:
+          arguments:
+            fields: [state]
+  - name: top_bottom_performers
+    description: Up to ten hospitals at each end of the distribution, breaking ties by facility ID.
+    data_tests:
+      - primary_key:
+          arguments:
+            fields: [direction, rank]
+      - primary_key:
+          arguments:
+            fields: [direction, facility_id]
+    columns:
+      - name: direction
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [top, bottom]
+      - name: score
+        data_tests: [not_null]
+      - name: key_dims
+        description: Object mapping the non-null components of this hospital's score.
+        data_tests: [not_null]

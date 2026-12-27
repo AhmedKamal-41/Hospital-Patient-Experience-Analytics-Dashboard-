@@ -24,6 +24,8 @@ ANSWER_SUFFIXES: dict[str, tuple[str, str]] = {
     "A_P":          ("top_box_pct",    "Always"),
     "U_P":          ("middle_box_pct", "Usually"),
     "SN_P":         ("bottom_box_pct", "Sometimes/Never"),
+    "Y_D_P":        ("top_box_pct",    "Yes, definitely"),
+    "Y_SW_P":       ("middle_box_pct", "Yes, somewhat"),
     "Y_P":          ("top_box_pct",    "Yes"),
     "N_P":          ("bottom_box_pct", "No"),
     "DY":           ("top_box_pct",    "Definitely Yes"),

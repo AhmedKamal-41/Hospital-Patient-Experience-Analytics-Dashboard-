@@ -1,0 +1,33 @@
+version: 2
+sources:
+  - name: cms
+    description: Public CMS Care Compare releases loaded with src.column_maps.
+    schema: raw
+    quoting:
+      schema: false
+      identifier: false
+    tables:
+      - name: hospital_general_info
+        description: One facility per row from xubh-q36u.
+        data_tests:
+          - nonempty
+          - primary_key:
+              arguments:
+                fields: [facility_id]
+      - name: hcahps
+        description: Survey answer slices, scores and ratings from dgck-syfz.
+        data_tests:
+          - nonempty
+          - primary_key:
+              arguments:
+                fields: [facility_id, hcahps_measure_id]
+        columns:
+          - name: hcahps_measure_id
+            data_tests: [known_survey_suffix]
+      - name: unplanned_visits
+        description: Hospital-specific readmission and unplanned visit measures from 632h-zaca.
+        data_tests:
+          - nonempty
+          - primary_key:
+              arguments:
+                fields: [facility_id, measure_id]

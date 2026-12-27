@@ -50,7 +50,7 @@ roots AS (
     SELECT
         (regexp_match(
             hcahps_measure_id,
-            '^(.+)_(A_P|U_P|SN_P|Y_P|N_P|DY|PY|DN|0_6|7_8|9_10|LINEAR_SCORE|STAR_RATING)$'
+            '^(.+)_(A_P|U_P|SN_P|Y_D_P|Y_SW_P|Y_P|N_P|DY|PY|DN|0_6|7_8|9_10|LINEAR_SCORE|STAR_RATING)$'
         ))[1] AS root,
         (array_agg(hcahps_question ORDER BY hcahps_measure_id))[1] AS sample_question
     FROM raw.hcahps
@@ -83,7 +83,7 @@ WITH classified AS (
         m[2] AS suffix,
         h.hcahps_question,
         h.patient_survey_star_rating AS star_raw,
-        CASE WHEN m[2] IN ('A_P','U_P','SN_P','Y_P','N_P','DY','PY','DN','0_6','7_8','9_10')
+        CASE WHEN m[2] IN ('A_P','U_P','SN_P','Y_D_P','Y_SW_P','Y_P','N_P','DY','PY','DN','0_6','7_8','9_10')
               AND h.hcahps_answer_percent ~ '^[0-9]+$'
              THEN h.hcahps_answer_percent::numeric
         END AS pct_value,
@@ -118,7 +118,7 @@ WITH classified AS (
     CROSS JOIN LATERAL (
         SELECT regexp_match(
             h.hcahps_measure_id,
-            '^(.+)_(A_P|U_P|SN_P|Y_P|N_P|DY|PY|DN|0_6|7_8|9_10|LINEAR_SCORE|STAR_RATING)$'
+            '^(.+)_(A_P|U_P|SN_P|Y_D_P|Y_SW_P|Y_P|N_P|DY|PY|DN|0_6|7_8|9_10|LINEAR_SCORE|STAR_RATING)$'
         ) AS m
     ) r
     WHERE m IS NOT NULL  -- profiling confirmed this filter excludes 0 rows
@@ -136,8 +136,8 @@ SELECT
     MAX(hcahps_question) AS hcahps_question_text,
     MAX(star_value)      AS star_rating,
     MAX(linear_value)    AS linear_score,
-    MAX(pct_value) FILTER (WHERE suffix IN ('A_P','Y_P','DY','9_10'))      AS top_box_pct,
-    MAX(pct_value) FILTER (WHERE suffix IN ('U_P','PY','7_8'))             AS middle_box_pct,
+    MAX(pct_value) FILTER (WHERE suffix IN ('A_P','Y_D_P','Y_P','DY','9_10'))      AS top_box_pct,
+    MAX(pct_value) FILTER (WHERE suffix IN ('U_P','Y_SW_P','PY','7_8'))             AS middle_box_pct,
     MAX(pct_value) FILTER (WHERE suffix IN ('SN_P','N_P','DN','0_6'))      AS bottom_box_pct,
     MAX(completed_v)     AS completed_surveys,
     MAX(response_v)      AS response_rate_pct,

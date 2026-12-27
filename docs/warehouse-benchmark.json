@@ -1,0 +1,131 @@
+{
+  "date": "2026-12-26",
+  "versions": {
+    "python": "3.12.16",
+    "dbt-core": "1.12.8",
+    "dbt-duckdb": "1.12.0",
+    "duckdb": "2.0.1",
+    "apache-airflow": "3.1.8"
+  },
+  "target": "local",
+  "snapshot": {
+    "hcahps": {
+      "bytes": 173184214,
+      "dataset": "dgck-syfz",
+      "modified": "2026-10-19 00:00:00+00:00",
+      "sha256": "c7cc9241c9726f15a00e9e6c44b7fd72ceb16f173a515776faa0fcb50dd71069"
+    },
+    "hospital_general_info": {
+      "bytes": 1461350,
+      "dataset": "xubh-q36u",
+      "modified": "2026-10-26 00:00:00+00:00",
+      "sha256": "ff2a82a7149975fb86348e7f901aa3bcd9f3701e8b0ecd0ab34702df193ff559"
+    },
+    "unplanned_visits": {
+      "bytes": 18761989,
+      "dataset": "632h-zaca",
+      "modified": "2026-10-20 00:00:00+00:00",
+      "sha256": "c89470bb1fa175dbe4765c4f61609cc02d14bf321006eb2408886a8173b029d7"
+    }
+  },
+  "runs_seconds": [
+    {
+      "build": 6.923,
+      "load": 1.929,
+      "verify": 0.047
+    },
+    {
+      "build": 6.491,
+      "load": 2.297,
+      "verify": 0.219
+    },
+    {
+      "build": 6.253,
+      "load": 2.662,
+      "verify": 0.051
+    }
+  ],
+  "shared_results": {
+    "build": {
+      "models": 6,
+      "tests": 31
+    },
+    "load": {
+      "rows": {
+        "hcahps": 512209,
+        "hospital_general_info": 5435,
+        "unplanned_visits": 67018
+      },
+      "total": 584662
+    },
+    "verify": {
+      "rows": {
+        "core.hospitals": 5435,
+        "core.patient_experience": 153184,
+        "core.unplanned_visits": 67018,
+        "marts.patient_experience_index": 4787,
+        "marts.state_rankings": 53,
+        "marts.top_bottom_performers": 20,
+        "raw.hcahps": 512209,
+        "raw.hospital_general_info": 5435,
+        "raw.unplanned_visits": 67018
+      },
+      "scored": 3181,
+      "scores_sha256": "705347cfe41acf5b950f4f72c0b36c30b3f74c625ab5b501dec00dab35c0ccd0",
+      "suppressed": 1606
+    }
+  },
+  "airflow_dag_test": {
+    "status": "success",
+    "steps_seconds": {
+      "fetch": 5.14,
+      "load": 2.497,
+      "build": 7.045,
+      "verify": 0.064
+    },
+    "wall_seconds": 24.549318,
+    "scores_sha256": "705347cfe41acf5b950f4f72c0b36c30b3f74c625ab5b501dec00dab35c0ccd0"
+  },
+  "postgres_reference": {
+    "engine": "PostgreSQL 16.2",
+    "source_checksums": {
+      "hcahps.csv": "c7cc9241c9726f15a00e9e6c44b7fd72ceb16f173a515776faa0fcb50dd71069",
+      "hospital_general_info.csv": "ff2a82a7149975fb86348e7f901aa3bcd9f3701e8b0ecd0ab34702df193ff559",
+      "unplanned_visits.csv": "c89470bb1fa175dbe4765c4f61609cc02d14bf321006eb2408886a8173b029d7"
+    },
+    "raw": {
+      "hospital_general_info": 5435,
+      "hcahps": 512209,
+      "unplanned_visits": 67018
+    },
+    "core": {
+      "hospitals": 5435,
+      "patient_experience": 153184,
+      "unplanned_visits": 67018,
+      "hcahps_measure_dim": 32
+    },
+    "marts": {
+      "patient_experience_index": 4787,
+      "state_rankings": 53,
+      "top_bottom_performers": 20
+    },
+    "scored": 3181,
+    "suppressed": 1606,
+    "sum_score": "275356.8571428571428575",
+    "mean_score": "86.56298558404814299198365294",
+    "min_score": "72.4285714285714286",
+    "max_score": "98.1428571428571429",
+    "dimensions_used": {
+      "7": 3181,
+      "0": 1606
+    },
+    "scores_sha256": "705347cfe41acf5b950f4f72c0b36c30b3f74c625ab5b501dec00dab35c0ccd0",
+    "score_encoding": "JSON list sorted by facility ID of [facility ID, six-decimal score string or null, integer dimension count], Python json.dumps defaults",
+    "rerun_identical": true,
+    "step_start_times_local": [
+      "2026-12-26 21:45:34.659823-05",
+      "2026-12-26 21:47:14.015124-05"
+    ]
+  },
+  "snowflake": "Offline compile and mocked load tests only"
+}
